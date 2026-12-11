@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-202705-2B9E-StochasticQutritChannelsMixedUnitary",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every stochastic qutrit channel $\\Phi\\colon M_3(\\mathbb C)\\to M_3(\\mathbb C)$ admit a finite mixed-unitary representation?",
+          "title": "Is every stochastic qutrit channel mixed unitary?",
+          "value": "The question asks whether the stochasticity condition on a three-dimensional quantum channel forces a representation as a convex combination of unitary conjugations."
+        },
+        "zh": {
+          "statement": "每个随机三能级量子信道 $\\Phi\\colon M_3(\\mathbb C)\\to M_3(\\mathbb C)$ 是否都存在有限的混合酉表示？",
+          "title": "每个随机三能级量子信道都是混合酉信道吗？",
+          "value": "此题考察三能级量子信道的随机性条件是否足以推出该信道可表示为酉共轭映射的凸组合。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matthew A. Graydon",
+          "Joshua Skanes-Norman",
+          "Joel J. Wallman"
+        ],
+        "locator": "Section Five, page five, second open question in the concluding paragraph that begins on page four.",
+        "path": "README.md",
+        "prior_credit": "Graydon, Skanes-Norman, and Wallman pose the question in Section Five and define the channel classes in Section Two. The fixed TrureTuring proof of a nonunital stochastic qutrit channel supplies a counterexample because every mixed-unitary channel preserves the identity.",
+        "revision": "193fd3747c1953bf8cf3ba7533c84e7814cba259",
+        "sha256": "ac28e71f650cb8448d0cd3a662f7dd8f35cf028582df1a8b8ed28e473bf05219"
+      },
+      "state": "preparing",
+      "target_digest": "b63d63de73e0e06417dead6813bb76975be1911479fdd9609a521bc908b98c25"
+    }
+  }
 }

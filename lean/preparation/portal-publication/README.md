@@ -24,3 +24,21 @@ The portal freezes the statement below and registers the exact [Lean target](../
     
     A mixed-unitary representation consists of a positive integer $m$, real weights $p_i\ge0$ with $\sum_{i=1}^m p_i=1$, and unitary matrices $U_i\in M_3(\mathbb C)$ for $i=1,\ldots,m$, satisfying
     $$\Phi(X)=\sum_{i=1}^m p_i U_i X U_i^\dagger\qquad\text{for every }X\in M_3(\mathbb C).$$
+
+## Source attribution
+
+Authors: Matthew A. Graydon, Joshua Skanes-Norman, Joel J. Wallman
+
+Location: Section Five, page five, second open question in the concluding paragraph that begins on page four.
+
+Graydon, Skanes-Norman, and Wallman pose the question in Section Five and define the channel classes in Section Two. The fixed TrureTuring proof of a nonunital stochastic qutrit channel supplies a counterexample because every mixed-unitary channel preserves the identity.
+
+Previous manuscript commit: `193fd3747c1953bf8cf3ba7533c84e7814cba259`
+
+## 中文题名
+
+每个随机三能级量子信道都是混合酉信道吗？
+
+## 中文题面
+
+每个随机三能级量子信道 $\Phi\colon M_3(\mathbb C)\to M_3(\mathbb C)$ 是否都存在有限的混合酉表示？

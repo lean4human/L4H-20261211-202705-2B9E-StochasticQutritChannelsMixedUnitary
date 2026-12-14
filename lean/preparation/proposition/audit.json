@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "量词覆盖恒等信道、退化 Kraus 秩及可取端点 λ＝1 的信道。论文原问把空间的维数固定为三。",
+      "clause": "universal-qutrit-question",
+      "conclusion": "证明冻结的肯定命题将给每个合格映射一个混合酉表示，否证肯定命题则给出至少一个合格却没有这种表示的信道。",
+      "definitions": "第 6 行把 Mat 定义为以 Fin 3 作行与列指标的复矩阵。第 27 行的复线性映射因此是在 M₃(ℂ) 到自身的映射。",
+      "dependencies": "第 6 行的 Mat 以及第 7 至 26 行的完全正性和随机性局部定义共同解释第 27 行的定义域和前提。",
+      "hypotheses": "原问的 stochastic qutrit channel 同时要求完全正、保迹及单位向量的正 Choi 特征值，由 isStochastic 的合取施加。",
+      "nonvacuity": "恒等信道完全正且保迹，其归一化 Choi 态以单位矩阵堆叠向量为特征值一的特征向量，因此前提确有实例。",
+      "quantifiers": "原问的 every 对应第 27 行的全称量词，范围为所有三阶矩阵上的复线性映射，随后对满足随机性条件的每个映射要求存在表示。",
+      "scope_and_credit": "三位作者在第五节第五页直接提出全体随机三能级信道的混合酉问题。第二节页末另外询问相同前提是否必然保单位。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正整数辅助维数全部包含。Lean 额外量化 n＝0 时，矩阵空间只含零元，线性扩张映零为零，故该实例自动成立。",
+      "clause": "complete-positivity",
+      "conclusion": "对所有配对指标矩阵的半正定输入，扩张输出也半正定。这给出原文 CPTP 条件中 complete positivity 的部分。",
+      "definitions": "张量积基底将 Φ ⊗ id 写成系数矩阵。重排把两个因子的行指标放在一起，也把列指标放在一起，再转回复合指标的矩阵线性映射。",
+      "dependencies": "原文第二节用 CPTP 并以式（8）写 Kraus 和。有限维中 Kraus 共轭扩张保持半正定，反向由正 Choi 矩阵分解给出 Kraus 形式。",
+      "hypotheses": "只有 X 满足 PosSemidef 时才要求扩张后的矩阵半正定。原空间中 Φ 的复线性来自其类型，保迹由后续子句另行要求。",
+      "nonvacuity": "n＝1 时包含通常正性测试。每个正维扩张都有非零半正定输入，例如单位矩阵，且恒等信道通过所有这些测试。",
+      "quantifiers": "对每个自然数 n 和每个以 Fin 3 × Fin n 作行列指标的复矩阵 X，目标都要求相应张量扩张保持其半正定性。",
+      "scope_and_credit": "这一条件展开第一节和第二节定义中的完全正性，量化任意有限辅助维数，适用于所有原问所指的信道。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "任意矩阵单位 Eᵢⱼ 均在量词范围内。对角矩阵单位的迹是一，非对角矩阵单位的迹为零，因复线性可用这些输入检验等式。",
+      "clause": "trace-preservation",
+      "conclusion": "第 24 行直接要求 Φ 对每个输入保持迹。它为后续使用归一化 Choi 态提供迹一的条件。",
+      "definitions": "Matrix.trace 是对角元素之和。论文式（8）的 Kraus 表示配合式（10）的 Kraus 算子归一化，通过迹的循环性给出这个等式。",
+      "dependencies": "论文第二节第 2 页式（8）至（10）以迹循环解释保迹。Lean 在完全正性之外直接表达同一个迹等式。",
+      "hypotheses": "这一条件与完全正性一同要求，定义域和陪域都是 M₃(ℂ)。由 Kraus 公式回推算子归一化时用到矩阵迹配对的非退化性。",
+      "nonvacuity": "恒等信道在每个输入上逐点满足迹等式。复线性零映射在单位矩阵上的迹不保持，因此条件对所量化的映射有实质限制。",
+      "quantifiers": "在固定 Φ 后对每个输入矩阵 X 比较两个复数迹。该量词覆盖整个复矩阵空间，包括非厄米矩阵。",
+      "scope_and_credit": "保迹对应原作者的 trace-preserving 假设。第二节同论文保单位问题研究的是 Φ(I₃)＝I₃，属于另外一个陈述。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "λ＝0 被原文和 Lean 排除，λ＝1 被允许。归一化 Choi 态半正定且迹一，故其任一特征值都不超过一。",
+      "clause": "normalized-choi-stochasticity",
+      "conclusion": "第 26 行对 Choi 矩阵乘以 colIdentity，并将实数 λ 转为复数倍乘。结果逐坐标等于原文式（11）的向量等式。",
+      "definitions": "v 在配对指标 (i,j) 的分量为 Kronecker δᵢⱼ。对 vv† 展开并在第一因子应用 Φ 后，归一化 Choi 矩阵的 ((a,i),(b,j)) 元素为 Φ(Eᵢⱼ)ₐᵦ 除以三。",
+      "dependencies": "依赖第二节第 2 页式（2）的归一化 Choi 定义、式（11）的特征条件，以及同页对先后两个张量因子和列堆叠的约定。",
+      "hypotheses": "完全正性保证归一化 Choi 矩阵半正定，保迹条件使其迹为一。原文另要求单位矩阵堆叠所得非零向量有正特征值。",
+      "nonvacuity": "恒等信道的 Choi 态为 vv†/3，且 v†v＝3，故 λ＝1。固定的非保单位反例也满足同一随机性条件，其中归一化 Choi 态使 v 的特征值为二分之一。",
+      "quantifiers": "每个 CPTP 映射各自需要一个实数 λ，满足严格正且至多为一，并对完整的堆叠向量满足同一特征方程。",
+      "scope_and_credit": "原作者给出一般 d 的定义，第五节的 qutrit 原问要求 d＝3。因子指标重排对应同一算子与向量在配对坐标中的表达。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m＝1 时唯一权重等于一，给出单个酉共轭。允许零权项，它们可从表示中删去。总和为一排除空表示及全零权重。",
+      "clause": "mixed-unitary-witnesses",
+      "conclusion": "这些见证形成有限酉共轭的概率混合。第 33 行另外要求这个混合在每个输入上都表示同一个 Φ。",
+      "definitions": "按式（9）的共轭记号，次归一化酉 Kraus 算子写成 √pᵢ Uᵢ。式（10）于是化为权重和一，反向用该平方根构造 Kraus 算子。",
+      "dependencies": "原文第二节第 2 页式（8）至（10）及式（12）后的混合酉定义给出从次归一化酉 Kraus 算子到概率权重的换算。",
+      "hypotheses": "权重为非负实数且总和为一。每个 Uᵢ 的两个伴随乘积均等于单位矩阵，两式在有限维方阵中等价于酉性。",
+      "nonvacuity": "m＝1、权重一且 U₁＝I₃ 给出恒等信道的表示。即使容许零权项，归一化仍保证至少一个权重为正。",
+      "quantifiers": "每个满足前提的 Φ 可选自己的正整数 m、m 个实权重和 m 个酉矩阵。非负性与酉条件量化每个 i∈Fin m。",
+      "scope_and_credit": "作者的定义允许任何满足条件的酉 Kraus 表示。目标对 m 只要求为正，对权重和酉矩阵没有指定基底或对称性限制。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在单位矩阵上可推出保单位，在零矩阵上两边均为零，而所有矩阵单位的等式利用线性性延伸至整个 M₃(ℂ)。",
+      "clause": "pointwise-unitary-mixture",
+      "conclusion": "逐点等式给出整个线性信道的一组混合酉表示。在 X＝I₃ 代入时，每个共轭项仍为 I₃，权重和为一推出 Φ(I₃)＝I₃。",
+      "definitions": "乘积 Uᵢ X Uᵢ† 是第 2 页式（9）的 Ad 共轭。实数标量 pᵢ 逐项倍乘复矩阵，再对 Fin m 有限求和。",
+      "dependencies": "等式依赖前面选定的见证及原文式（8）至（10）。在相关反例的数学推论中，只用酉性、权重归一与这个全输入等式。",
+      "hypotheses": "前四项要求 m 为正、权重非负归一且矩阵为酉。末行在这些见证下断言每个复矩阵输入的像相等。",
+      "nonvacuity": "恒等信道有单项酉表示。任何满足随机性但改变单位矩阵的信道，在单位输入上已与每种合格酉混合冲突。",
+      "quantifiers": "存在量词先选 m、权重族和酉矩阵族，随后才对每个 X 断言等式，因此全部输入使用同一组见证。",
+      "scope_and_credit": "第五节原问询问混合酉表示。Trureturing 固定声明给出完全正、保迹并满足正 Choi 特征条件的非保单位三维信道。将任意混合酉表示代入单位矩阵必推出保单位，因此此反例否证第五节原问的全称命题。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ecd669c1c8c82394938fb4bf5c89885b796bc112316fc81b3c6d0b0927eaae06",
+  "repository": "lean4human/L4H-20261211-202705-2B9E-StochasticQutritChannelsMixedUnitary",
+  "reviewer_operation": "site-review-EHv4pw7LLXG8F_Nn8GI9oCIhEORq4mUIuy85Ew7sikE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "arXiv:2201.07156v1 第五节第 5 页直接提出该三维全称问题，第二节第 2 页提供所用定义。式（14）至（17）的非保单位反例构造从四维起，附录 A 定理 5 给出二维保单位结果，第 4 页定理 3 和 4 讨论酉 1-design twirl。原引版本将该三维命题留作开放问题，故登记及类别保留 open-question，原文引文保留 open-as-of、2022 年 1 月 18 日和三位提出者。第 6 版保存的 content.references[1].role 为 prior-solution，指向固定提交 5f1bb01d92f79c036c93b564d2a7931573620ef4 的 QutritStochasticNonunitalRefutation.result。该声明用满足相同三维 CPTP 和 Choi 条件的信道否证第二节的保单位性问句。反例的 Choi 特征值为二分之一，单位矩阵像的左上角为四分之七。若该信道有混合酉表示，代入单位矩阵后每项酉共轭保持单位，再由权重和为一得到信道保单位，矛盾。这就否证第五节的完整全称陈述。冻结 README、管理记录中的两语引文定位及 priorCredit 对原问和该反例的归功相符。",
+  "source_digest": "f68627f4e42cacb7b2c442752657bf6cae7de4e395c039ce5890e60e6a6c9ae8",
+  "target_id": "proposition"
+}

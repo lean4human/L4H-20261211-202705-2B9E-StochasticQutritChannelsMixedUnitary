@@ -31,9 +31,9 @@ Authors: Matthew A. Graydon, Joshua Skanes-Norman, Joel J. Wallman
 
 Location: Section Five, page five, second open question in the concluding paragraph that begins on page four.
 
-Graydon, Skanes-Norman, and Wallman pose the question in Section Five and define the channel classes in Section Two. The fixed TrureTuring proof of a nonunital stochastic qutrit channel supplies a counterexample because every mixed-unitary channel preserves the identity.
+Graydon, Skanes-Norman, and Wallman pose the question in Section Five and define the channel classes in Section Two. The fixed TrureTuring proof answers the separate qutrit unitality question in Section Two with a stochastic qutrit channel that fails to preserve the identity. That channel also refutes the Section Five assertion because every mixed-unitary channel preserves the identity, as noted in Section Two.
 
-Previous manuscript commit: `193fd3747c1953bf8cf3ba7533c84e7814cba259`
+Previous manuscript commit: `d0832241636acf6c170a48db860d48782d3804d5`
 
 ## 中文题名
 

@@ -24,6 +24,30 @@
           "value": "此题考察三能级量子信道的随机性条件是否足以推出该信道可表示为酉共轭映射的凸组合。"
         }
       },
+      "review": {
+        "boundary_cases": "零辅助维数的扩张条件自动成立。λ＝0 被排除而 λ＝1 可取。m 为正，零权项可以去除，两侧酉等式在方阵上等价。",
+        "correspondence": {
+          "conclusion": "存在正整数 m、非负且总和为一的实权重及 m 个酉矩阵。由同一组数据构成的酉共轭凸组合必须等于原信道在每个输入上的像。",
+          "correspondence": "Lean 第 6 至 26 行给出定义域与假设，第 27 至 33 行给出全称肯定命题和内层存在量词。张量积基底的重排将两因子的行指标及列指标分别配对，归一化 Choi 元素与原文式（2）的矩阵单位展开相符。",
+          "definitions": "第二节第 2 页式（2）、（8）至（11）及式（12）后的定义段解释 CPTP、归一化 Choi 态和混合酉。次归一化酉 Kraus 的标量模平方给出概率权重。",
+          "hypotheses": "任取 M₃(ℂ) 上的复线性映射，逐一要求有限张量扩张保持半正定、所有输入保迹、单位矩阵的堆叠向量为 Choi 特征向量，且相应实特征值介于零与一之间，含右端点。",
+          "reviewer": "site-review-EHv4pw7LLXG8F_Nn8GI9oCIhEORq4mUIuy85Ew7sikE",
+          "scope": "第五节原问量化全部三能级随机信道。第二节另问同一类信道是否保单位，第五节另问距离等式的逆向。第二节指出混合酉蕴含保单位，所以固定的三维非保单位反例覆盖本题的否定方向。",
+          "source_statement": "arXiv:2201.07156v1 第五节第 5 页，起于第 4 页的结论段中的第二个开放问句为“Another open question is whether or not every qutrit stochastic channel is a mixed unitary channel.”"
+        },
+        "dependencies": "数学释义使用原论文第二节的 Choi、Kraus 和两类信道定义。导入的 Mathlib 提供矩阵、迹、半正定、张量积线性映射、基底转换和有限求和。",
+        "domains": "复数上的三阶方阵及其复线性自映射。辅助维数取自然数，λ 和权重为实数，有限族由 Fin m 编索引。",
+        "evidence": {
+          "audit_sha256": "48a8cc1da945ddbcba76144e6dfbfacafa263ea52c256919b8ccd98ce336d649",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ecd669c1c8c82394938fb4bf5c89885b796bc112316fc81b3c6d0b0927eaae06"
+        },
+        "nonvacuity": "恒等信道满足 CPTP 与 Choi 特征值一，且用单个单位矩阵及权重一实现。固定反例的 Choi 特征值为二分之一，单位矩阵像的左上角为四分之七，因而随机性前提也容许非保单位信道。",
+        "preparer": "site-publication-536d70a6b6e5373b17865742f1c23b9e5008f008",
+        "reviewer": "site-review-EHv4pw7LLXG8F_Nn8GI9oCIhEORq4mUIuy85Ew7sikE",
+        "source_sha256": "f68627f4e42cacb7b2c442752657bf6cae7de4e395c039ce5890e60e6a6c9ae8",
+        "target_digest": "b63d63de73e0e06417dead6813bb76975be1911479fdd9609a521bc908b98c25"
+      },
       "source": {
         "authors": [
           "Matthew A. Graydon",
@@ -36,7 +60,7 @@
         "revision": "536d70a6b6e5373b17865742f1c23b9e5008f008",
         "sha256": "f68627f4e42cacb7b2c442752657bf6cae7de4e395c039ce5890e60e6a6c9ae8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b63d63de73e0e06417dead6813bb76975be1911479fdd9609a521bc908b98c25"
     }
   }

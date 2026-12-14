@@ -33,8 +33,8 @@
         "locator": "Section Five, page five, second open question in the concluding paragraph that begins on page four.",
         "path": "README.md",
         "prior_credit": "Graydon, Skanes-Norman, and Wallman pose the question in Section Five and define the channel classes in Section Two. The fixed TrureTuring proof of a nonunital stochastic qutrit channel supplies a counterexample because every mixed-unitary channel preserves the identity.",
-        "revision": "193fd3747c1953bf8cf3ba7533c84e7814cba259",
-        "sha256": "ac28e71f650cb8448d0cd3a662f7dd8f35cf028582df1a8b8ed28e473bf05219"
+        "revision": "d0832241636acf6c170a48db860d48782d3804d5",
+        "sha256": "ad4a3bdccb8f52ece8364e01a08e8e0c20f3242810dae8bd5bdaca22cd43b8bc"
       },
       "state": "preparing",
       "target_digest": "b63d63de73e0e06417dead6813bb76975be1911479fdd9609a521bc908b98c25"
